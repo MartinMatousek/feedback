@@ -1,0 +1,24 @@
+name: Report an issue
+description: Something is broken, confusing or missing
+labels: ["needs-triage"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you expect and what did you see instead? Screenshots welcome.
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App
+      placeholder: quiz or kpp
+  - type: input
+    id: page
+    attributes:
+      label: Page
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
