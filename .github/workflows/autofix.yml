@@ -48,7 +48,8 @@ jobs:
             corpo) repo=MartinMatousek/corpo ;;
             restructuring) repo=MartinMatousek/Restructuring ;;
             auth) repo=MartinMatousek/auth ;;
-            hub|apphub) repo=MartinMatousek/apphub ;;
+            hub|apphub|rozcestnik) repo=MartinMatousek/apphub ;;
+            claude3-arena|arena) repo=MartinMatousek/claude3-arena ;;
             cabler) repo=MartinMatousek/cabler ;;
             biker) repo=MartinMatousek/biker ;;
             stacker) repo=MartinMatousek/stacker ;;
