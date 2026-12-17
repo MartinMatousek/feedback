@@ -9,6 +9,8 @@ Use **New issue** and fill in the form. The apps' "Report an issue" button opens
 
 ## Autofix
 
-Adding the `autofix` label to an issue (owner only) asks Claude for a fix. It reads the **App** field, works in that app's repo and opens a pull request there, assigned to the owner. Issues without a usable App value get a comment instead.
+Every new issue gets a proposed fix as a pull request in the repo of the app named in its **App** field, assigned to the owner. It only opens the PR: merging and deploying stay with the owner. An issue without a usable App value gets a comment instead, and the `autofix` label (owner only) runs it again for an existing issue.
 
-Needs these repository secrets: `AUTOFIX_TOKEN` (a token that can write to the app repos and read the private `mm-ui` repo) and either `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY`.
+Claude edits files only, with no shell and without the push token. A second job applies its patch and opens the PR, and refuses patches that touch workflows, lockfiles, config or headers. The app's own CI then runs the typecheck and tests on the PR.
+
+Repository secrets: `AUTOFIX_TOKEN` (writes to the app repos, reads the private `mm-ui` repo) and `CLAUDE_CODE_OAUTH_TOKEN`.
